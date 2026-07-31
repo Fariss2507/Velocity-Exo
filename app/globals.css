@@ -1,0 +1,229 @@
+/* High-Performance Supercar Portfolio — UI/UX Pro Max Motion & Glass Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  /* Supercar Luxury Dark Palette */
+  --colors-canvas: #050608;
+  --colors-surface-glass: rgba(255, 255, 255, 0.035);
+  --colors-surface-glass-hover: rgba(255, 255, 255, 0.075);
+  --colors-surface-card: #0c0d14;
+  --colors-surface-elevated: #121420;
+
+  /* Accent Colors */
+  --colors-neon-accent: #00f0ff;
+  --colors-gold-accent: #f5b700;
+  --colors-m-red: #ff2a2a;
+  --colors-emerald: #10b981;
+
+  /* Glass Borders & Glows */
+  --colors-glass-border: rgba(255, 255, 255, 0.12);
+  --colors-glass-border-hover: rgba(255, 255, 255, 0.32);
+
+  /* Typography Colors */
+  --colors-primary: #ffffff;
+  --colors-body: #bbbecc;
+  --colors-muted: #6e7282;
+
+  /* Font Families */
+  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Spacing System */
+  --spacing-section: 108px;
+  --spacing-lg: 24px;
+  --spacing-xl: 44px;
+
+  /* Border Radii */
+  --rounded-glass: 18px;
+  --rounded-pill: 9999px;
+  --rounded-sharp: 6px;
+
+  /* Motion Curves */
+  --ease-focus: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-smooth: 0.5s;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  background-color: var(--colors-canvas);
+  color: var(--colors-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--colors-gold-accent);
+  color: #000000;
+}
+
+.container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  width: 100%;
+}
+
+/* Glassmorphism Card Utility */
+.glass-card {
+  background: var(--colors-surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--colors-glass-border);
+  border-radius: var(--rounded-glass);
+  transition: transform 0.4s var(--ease-focus), background 0.4s var(--ease-focus), border-color 0.4s var(--ease-focus), box-shadow 0.4s var(--ease-focus);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  background: var(--colors-surface-glass-hover);
+  border-color: var(--colors-glass-border-hover);
+  transform: translateY(-6px) scale(1.005);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.05);
+}
+
+/* Glass Pill Tag */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--rounded-pill);
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--colors-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Glass Primary Button */
+.btn-glass-primary {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--rounded-pill);
+  color: var(--colors-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-focus);
+}
+
+.btn-glass-primary:hover {
+  background: var(--colors-primary);
+  color: #000000;
+  border-color: var(--colors-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
+}
+
+/* Gold Accent Button */
+.btn-gold-accent {
+  background: var(--colors-gold-accent);
+  color: #000000;
+  border: none;
+  border-radius: var(--rounded-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-focus);
+  box-shadow: 0 6px 20px rgba(245, 183, 0, 0.35);
+}
+
+.btn-gold-accent:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(245, 183, 0, 0.5);
+}
+
+/* Glow Effect */
+.glow-accent {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.14) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.glow-gold {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(245, 183, 0, 0.12) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/* Custom Sleek Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--colors-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+/* Modal Inner Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
