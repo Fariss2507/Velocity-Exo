@@ -6,7 +6,7 @@ import { ShieldCheck, Calendar, Star, ChevronRight, Check, X, Clock, Lock, UserC
 const getFormattedDate = (daysToAdd) => {
   const date = new Date();
   date.setDate(date.getDate() + daysToAdd);
-  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });   
+  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric ' });   
 };
 
 const getSlotsForAssistant = () => ({
