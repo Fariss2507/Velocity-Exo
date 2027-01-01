@@ -5,7 +5,8 @@ export default function Footer({ onScrollTop }) {
   return (
     <footer
       style={{
-        backgroundColor: '#040507',
+        backgroundColor: 'var(--colors-surface-glass)',
+        backdropFilter: 'blur(24px)',
         paddingTop: '72px',
         paddingBottom: '48px',
         borderTop: '1px solid rgba(255, 255, 255, 0.12)',
@@ -42,12 +43,12 @@ export default function Footer({ onScrollTop }) {
                 <Flame size={20} color="#f5b700" />
               </div>
 
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 800, color: '#ffffff' }}>
                 VELOCITY<span style={{ color: '#f5b700' }}>.EXO</span>
               </span>
             </div>
 
-            <p style={{ fontSize: '13px', fontWeight: 300, color: 'var(--colors-body)', maxWidth: '280px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '12px', fontWeight: 300, color: 'var(--colors-body)', maxWidth: '280px', lineHeight: 1.6 }}>
               The pinnacle of 8K hypercar rental fleets, track session reservations, and telemetry dynamics benchmarks worldwide.
             </p>
           </div>
@@ -57,7 +58,7 @@ export default function Footer({ onScrollTop }) {
             <h4 style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1.2px', color: '#ffffff', textTransform: 'uppercase', marginBottom: '20px' }}>
               HYPERCAR FLEET
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--colors-body)' }}>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px', color: 'var(--colors-body)' }}>
               <li>Lamborghini Terzo Millennio</li>
               <li>Lamborghini Sián FKP 37</li>
               <li>Koenigsegg Jesko Attack</li>
@@ -72,7 +73,7 @@ export default function Footer({ onScrollTop }) {
             <h4 style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1.2px', color: '#ffffff', textTransform: 'uppercase', marginBottom: '20px' }}>
               TELEMETRY BENCHMARKS
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--colors-body)' }}>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px', color: 'var(--colors-body)' }}>
               <li>Supercapacitor Energy Storage</li>
               <li>Light Speed Transmission (LST)</li>
               <li>Active DRS Wing Aerodynamics</li>
@@ -86,7 +87,7 @@ export default function Footer({ onScrollTop }) {
             <h4 style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1.2px', color: '#ffffff', textTransform: 'uppercase', marginBottom: '20px' }}>
               GLOBAL CIRCUITS
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--colors-body)' }}>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px', color: 'var(--colors-body)' }}>
               <li>Nürburgring Nordschleife</li>
               <li>Circuit de Monte Carlo (Monaco)</li>
               <li>Fuji Speedway (Japan)</li>

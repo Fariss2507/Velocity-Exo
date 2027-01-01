@@ -56,7 +56,7 @@ export default function ContactModal({ isOpen, onClose }) {
         left: 0,
         width: '100%',
         height: '100vh',
-        backgroundColor: 'rgba(6, 6, 8, 0.92)',
+        backgroundColor: 'var(--glass-overlay)',
         backdropFilter: 'blur(24px)',
         zIndex: 300,
         display: 'flex',
@@ -74,7 +74,7 @@ export default function ContactModal({ isOpen, onClose }) {
           maxWidth: '640px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          backgroundColor: 'rgba(22, 24, 34, 0.95)',
+          backgroundColor: 'var(--glass-panel)',
           padding: '44px 40px',
           position: 'relative'
         }}
@@ -112,10 +112,10 @@ export default function ContactModal({ isOpen, onClose }) {
             >
               <Check size={32} color="#00f0ff" />
             </div>
-            <h3 style={{ fontSize: '32px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '12px' }}>
+            <h3 style={{ fontSize: '27px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '12px' }}>
               TELEMETRY BRIEF TRANSMITTED
             </h3>
-            <p style={{ fontSize: '16px', fontWeight: 300, color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
+            <p style={{ fontSize: '15px', fontWeight: 300, color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
               Your inquiry has been registered. A track specialist will contact you within 24 hours.
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function ContactModal({ isOpen, onClose }) {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '32px',
+                fontSize: '27px',
                 fontWeight: 800,
                 color: 'var(--colors-primary)',
                 textTransform: 'uppercase',
@@ -141,7 +141,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
                   FULL NAME / DRIVER ID *
                 </label>
                 <input
@@ -158,14 +158,14 @@ export default function ContactModal({ isOpen, onClose }) {
                     padding: '12px 16px',
                     color: 'var(--colors-primary)',
                     fontFamily: 'var(--font-body)',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     outline: 'none'
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
                   EMAIL ADDRESS *
                 </label>
                 <input
@@ -182,14 +182,14 @@ export default function ContactModal({ isOpen, onClose }) {
                     padding: '12px 16px',
                     color: 'var(--colors-primary)',
                     fontFamily: 'var(--font-body)',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     outline: 'none'
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
                   SELECT SUPERCAR MODEL
                 </label>
                 <select
@@ -197,13 +197,13 @@ export default function ContactModal({ isOpen, onClose }) {
                   onChange={(e) => setFormData({ ...formData, car: e.target.value })}
                   style={{
                     width: '100%',
-                    backgroundColor: 'rgba(22, 24, 34, 1)',
+                    backgroundColor: 'var(--glass-field)',
                     border: '1px solid rgba(255, 255, 255, 0.15)',
                     borderRadius: '12px',
                     padding: '12px 16px',
                     color: 'var(--colors-primary)',
                     fontFamily: 'var(--font-body)',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     outline: 'none'
                   }}
                 >
@@ -217,7 +217,7 @@ export default function ContactModal({ isOpen, onClose }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
                   CIRCUIT / BRIEF SPECIFICATIONS
                 </label>
                 <textarea
@@ -233,7 +233,7 @@ export default function ContactModal({ isOpen, onClose }) {
                     padding: '12px 16px',
                     color: 'var(--colors-primary)',
                     fontFamily: 'var(--font-body)',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     outline: 'none',
                     resize: 'vertical'
                   }}

@@ -6,7 +6,7 @@ import { ShieldCheck, Calendar, Star, ChevronRight, Check, X, Clock, Lock, UserC
 const getFormattedDate = (daysToAdd) => {
   const date = new Date();
   date.setDate(date.getDate() + daysToAdd);
-  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric ' });   
+  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });   
 };
 
 const getSlotsForAssistant = () => ({
@@ -153,7 +153,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
   return (
     <section id="assistants" style={{
       padding: '120px 0',
-      backgroundColor: '#050608',
+      backgroundColor: 'transparent',
       position: 'relative',
       overflow: 'hidden'
     }}>
@@ -181,7 +181,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
           
           <h2 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(36px, 5vw, 56px)',
+            fontSize: 'clamp(30px, 4.2vw, 46px)',
             fontWeight: 800,
             color: '#fff',
             textTransform: 'uppercase',
@@ -195,7 +195,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
           
           <p style={{
             color: 'rgba(255,255,255,0.6)',
-            fontSize: '16px',
+            fontSize: '15px',
             maxWidth: '650px',
             margin: '0 auto',
             lineHeight: 1.6
@@ -214,7 +214,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
             const slots = mounted && allSlots[assistant.id] ? allSlots[assistant.id] : [];
             return (
               <div key={assistant.id} className="assistant-card" style={{
-                backgroundColor: 'rgba(18, 20, 26, 0.7)',
+                backgroundColor: 'var(--colors-surface-glass)',
                 backdropFilter: 'blur(20px)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
                 borderRadius: '24px',
@@ -255,14 +255,14 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    backgroundColor: 'rgba(5, 6, 8, 0.85)',
+                    backgroundColor: 'var(--glass-chip)',
                     backdropFilter: 'blur(8px)',
                     border: '1px solid rgba(245, 183, 0, 0.3)',
                     padding: '6px 14px',
                     borderRadius: '20px'
                   }}>
                     <Star size={14} color="#f5b700" fill="#f5b700" />
-                    <span style={{ color: '#fff', fontSize: '13px', fontWeight: 800 }}>{assistant.rating}</span>
+                    <span style={{ color: '#fff', fontSize: '12px', fontWeight: 800 }}>{assistant.rating}</span>
                   </div>
 
                   <div style={{
@@ -273,14 +273,14 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                   }}>
                     <h3 style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '30px',
+                      fontSize: '25px',
                       fontWeight: 800,
                       color: '#fff',
                       margin: '0 0 4px 0'
                     }}>
                       {assistant.name}
                     </h3>
-                    <p style={{ color: '#00f0ff', fontSize: '14px', fontWeight: 600, margin: 0 }}>
+                    <p style={{ color: '#00f0ff', fontSize: '13px', fontWeight: 600, margin: 0 }}>
                       {assistant.specialty}
                     </p>
                   </div>
@@ -290,12 +290,12 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                 <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                   
                   {/* Experience & Bio */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.7)', fontSize: '13px', marginBottom: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.7)', fontSize: '12px', marginBottom: '12px' }}>
                     <ShieldCheck size={16} color="#f5b700" />
                     <span style={{ fontWeight: 600, color: '#fff' }}>{assistant.experience}</span>
                   </div>
 
-                  <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', lineHeight: 1.5, marginBottom: '24px' }}>
+                  <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', lineHeight: 1.5, marginBottom: '24px' }}>
                     {assistant.bio}
                   </p>
 
@@ -353,7 +353,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                           <div>
                             <div style={{
                               color: isBooked ? 'rgba(255,255,255,0.4)' : '#fff',
-                              fontSize: '13px',
+                              fontSize: '12px',
                               fontWeight: 700,
                               textDecoration: isBooked ? 'line-through' : 'none'
                             }}>
@@ -452,10 +452,10 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00f0ff', fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '6px' }}>
               <ShieldCheck size={14} color="#00f0ff" /> PREFER DRIVING WITHOUT A COACH?
             </div>
-            <h4 style={{ color: '#fff', fontSize: '20px', fontWeight: 800, margin: '0 0 4px 0', fontFamily: 'var(--font-display)' }}>
+            <h4 style={{ color: '#fff', fontSize: '18px', fontWeight: 800, margin: '0 0 4px 0', fontFamily: 'var(--font-display)' }}>
               SOLO DRIVER / SELF-GUIDED TRACK SESSION
             </h4>
-            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', margin: 0 }}>
+            <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', margin: 0 }}>
               Drive on your own terms. Requires passing 3 track safety verification questions & digital E-signature contract.
             </p>
           </div>
@@ -478,7 +478,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          backgroundColor: 'var(--glass-overlay)',
           backdropFilter: 'blur(12px)',
           zIndex: 9999,
           display: 'flex',
@@ -487,7 +487,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
           padding: '20px'
         }}>
           <div style={{
-            backgroundColor: '#0a0d14',
+            backgroundColor: 'var(--glass-panel)',
             border: '1px solid rgba(245, 183, 0, 0.3)',
             borderRadius: '24px',
             width: '100%',
@@ -532,10 +532,10 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                 }}>
                   <Check size={32} color="#00f0ff" />
                 </div>
-                <h3 style={{ color: '#fff', fontSize: '24px', fontWeight: 800, margin: '0 0 12px 0' }}>
+                <h3 style={{ color: '#fff', fontSize: '21px', fontWeight: 800, margin: '0 0 12px 0' }}>
                   CONFIRMED & LOCKED!
                 </h3>
-                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', lineHeight: 1.6 }}>
+                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', lineHeight: 1.6 }}>
                   {bookingSuccess}
                 </p>
               </div>
@@ -543,7 +543,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
               <form onSubmit={confirmBooking}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
                   <UserCheck color="#f5b700" size={24} />
-                  <h3 style={{ color: '#fff', fontSize: '22px', fontWeight: 800, margin: 0, fontFamily: 'var(--font-display)' }}>
+                  <h3 style={{ color: '#fff', fontSize: '19px', fontWeight: 800, margin: 0, fontFamily: 'var(--font-display)' }}>
                     BOOK COACHING SLOT
                   </h3>
                 </div>
@@ -562,7 +562,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                       style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }}
                     />
                     <div>
-                      <div style={{ color: '#fff', fontWeight: 800, fontSize: '16px' }}>
+                      <div style={{ color: '#fff', fontWeight: 800, fontSize: '15px' }}>
                         {selectedSlotModal.assistant.name}
                       </div>
                       <div style={{ color: '#00f0ff', fontSize: '12px', fontWeight: 600 }}>
@@ -572,15 +572,15 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                   </div>
 
                   <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
                       <span style={{ color: 'rgba(255,255,255,0.5)' }}>Selected Date:</span>
                       <span style={{ color: '#f5b700', fontWeight: 700 }}>{selectedSlotModal.slot.date}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
                       <span style={{ color: 'rgba(255,255,255,0.5)' }}>Time Window:</span>
                       <span style={{ color: '#fff', fontWeight: 600 }}>{selectedSlotModal.slot.time}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
                       <span style={{ color: 'rgba(255,255,255,0.5)' }}>Session Type:</span>
                       <span style={{ color: '#fff', fontWeight: 600 }}>{selectedSlotModal.slot.title}</span>
                     </div>
@@ -604,7 +604,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                       border: '1px solid rgba(255,255,255,0.15)',
                       borderRadius: '12px',
                       color: '#fff',
-                      fontSize: '14px',
+                      fontSize: '13px',
                       outline: 'none'
                     }}
                   />
@@ -627,7 +627,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                       border: '1px solid rgba(255,255,255,0.15)',
                       borderRadius: '12px',
                       color: '#fff',
-                      fontSize: '14px',
+                      fontSize: '13px',
                       outline: 'none'
                     }}
                   />
@@ -648,7 +648,7 @@ export default function AssistantsSection({ onSelectAssistant, onOpenUnifiedBook
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    fontSize: '14px'
+                    fontSize: '13px'
                   }}
                 >
                   LOCK & CONFIRM THIS SLOT

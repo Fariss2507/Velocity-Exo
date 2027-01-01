@@ -149,7 +149,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
   return (
     <section id="f1-pinnacle" style={{
       padding: '120px 0',
-      backgroundColor: '#040507',
+      backgroundColor: 'transparent',
       position: 'relative',
       overflow: 'hidden',
       borderTop: '1px solid rgba(0, 240, 255, 0.15)',
@@ -180,7 +180,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
 
           <h2 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(36px, 5vw, 60px)',
+            fontSize: 'clamp(30px, 4.2vw, 50px)',
             fontWeight: 800,
             color: '#fff',
             textTransform: 'uppercase',
@@ -191,7 +191,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
             MERCEDES-AMG <span style={{ color: '#00f0ff' }}>F1 W11</span> EQ PERFORMANCE
           </h2>
 
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '16px', maxWidth: '750px', margin: '0 auto', lineHeight: 1.6 }}>
+          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '15px', maxWidth: '750px', margin: '0 auto', lineHeight: 1.6 }}>
             The most dominant Formula 1 hypercar in motorsport history. Featuring Dual-Axis Steering (DAS), 1,025+ HP hybrid powertrain, and active telemetry pit wall coordination.
           </p>
         </div>
@@ -202,7 +202,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
           gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
           gap: '40px',
           alignItems: 'center',
-          backgroundColor: 'rgba(12, 14, 22, 0.7)',
+          backgroundColor: 'var(--colors-surface-glass)',
           backdropFilter: 'blur(20px)',
           border: '1px solid rgba(0, 240, 255, 0.25)',
           borderRadius: '32px',
@@ -230,7 +230,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 position: 'absolute',
                 top: '16px',
                 left: '16px',
-                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                backgroundColor: 'var(--glass-chip)',
                 backdropFilter: 'blur(8px)',
                 border: '1px solid rgba(0, 240, 255, 0.4)',
                 padding: '6px 14px',
@@ -251,7 +251,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 color: '#000',
                 padding: '6px 14px',
                 borderRadius: '12px',
-                fontSize: '13px',
+                fontSize: '12px',
                 fontWeight: 900
               }}>
                 $45,000 / SESSION
@@ -266,12 +266,12 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
 
               <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', padding: '10px', textAlign: 'center' }}>
                 <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', display: 'block' }}>POWER OUTPUT</span>
-                <span style={{ fontSize: '14px', fontWeight: 800, color: '#00f0ff' }}>1,025+ HP</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#00f0ff' }}>1,025+ HP</span>
               </div>
 
               <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', padding: '10px', textAlign: 'center' }}>
                 <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', display: 'block' }}>0–100 KM/H</span>
-                <span style={{ fontSize: '14px', fontWeight: 800, color: '#f5b700' }}>1.9 SECONDS</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#f5b700' }}>1.9 SECONDS</span>
               </div>
             </div>
           </div>
@@ -283,11 +283,11 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 <Award size={16} /> SPECIALIST CHIEF: JAMES V. (F1 RACE DIRECTOR)
               </div>
 
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 800, color: '#fff', margin: '0 0 12px 0' }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, color: '#fff', margin: '0 0 12px 0' }}>
                 FULL PIT CREW TELEMETRY INCLUDED
               </h3>
 
-              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>
                 Driving the W11 includes a 12-person Mercedes AMG pit wall crew coordinating live via headset. You must hold an official <strong style={{ color: '#00f0ff' }}>FIA Super License Certificate</strong> to qualify.
               </p>
             </div>
@@ -308,7 +308,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#00f0ff', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase' }}>
                     <CheckCircle2 size={16} /> FIA SUPER LICENSE EARNED
                   </div>
-                  <div style={{ color: '#fff', fontSize: '16px', fontWeight: 800, marginTop: '4px' }}>
+                  <div style={{ color: '#fff', fontSize: '15px', fontWeight: 800, marginTop: '4px' }}>
                     {passedCertificate.driverName}
                   </div>
                   <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '2px' }}>
@@ -356,14 +356,14 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#ff4d4d', fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '6px' }}>
                   <Lock size={16} /> DRIVER UNQUALIFIED — SUPER LICENSE EXAM MANDATORY
                 </div>
-                <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '13px', lineHeight: 1.5, margin: '0 0 16px 0' }}>
+                <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '12px', lineHeight: 1.5, margin: '0 0 16px 0' }}>
                   You must pass the 4-question FIA F1 Telemetry Exam to unlock driving privileges for the F1 W11.
                 </p>
 
                 <button
                   onClick={() => setExamOpen(true)}
                   className="btn-gold-accent"
-                  style={{ width: '100%', justifyContent: 'center', padding: '14px', fontSize: '13px' }}
+                  style={{ width: '100%', justifyContent: 'center', padding: '14px', fontSize: '12px' }}
                 >
                   TAKE FIA F1 SUPER LICENSE EXAM <ChevronRight size={16} />
                 </button>
@@ -375,7 +375,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img src="/james_f1_specialist.jpg" alt="James V." style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
                 <div>
-                  <div style={{ color: '#fff', fontSize: '13px', fontWeight: 800 }}>James V. (F1 Chief Specialist)</div>
+                  <div style={{ color: '#fff', fontSize: '12px', fontWeight: 800 }}>James V. (F1 Chief Specialist)</div>
                   <div style={{ color: '#00f0ff', fontSize: '11px' }}>Mercedes Pit Wall Telemetry Lead</div>
                 </div>
               </div>
@@ -410,7 +410,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(5, 6, 8, 0.94)',
+          backgroundColor: 'var(--glass-overlay)',
           backdropFilter: 'blur(24px)',
           zIndex: 99999,
           display: 'flex',
@@ -420,7 +420,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
           overflowY: 'auto'
         }}>
           <div className="glass-card custom-scrollbar" data-lenis-prevent="true" style={{
-            backgroundColor: '#0a0d14',
+            backgroundColor: 'var(--glass-panel)',
             border: '1px solid rgba(0, 240, 255, 0.4)',
             borderRadius: '24px',
             maxWidth: '720px',
@@ -489,16 +489,16 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 </button>
               </div>
 
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 800, color: '#fff', margin: 0 }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#fff', margin: 0 }}>
                 FIA F1 SUPER LICENSE TELEMETRY TEST
               </h3>
-              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', marginTop: '6px' }}>
+              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', marginTop: '6px' }}>
                 Answer all 4 telemetry questions or click <strong style={{ color: '#f5b700' }}>⚡ INSTANT DEMO AUTO-PASS</strong> to earn your official FIA Grade A F1 Driver Certificate.
               </p>
             </div>
 
             {examError && (
-              <div style={{ backgroundColor: 'rgba(255,50,50,0.1)', border: '1px solid rgba(255,50,50,0.4)', color: '#ff4d4d', padding: '14px', borderRadius: '12px', fontSize: '13px', marginBottom: '20px' }}>
+              <div style={{ backgroundColor: 'rgba(255,50,50,0.1)', border: '1px solid rgba(255,50,50,0.4)', color: '#ff4d4d', padding: '14px', borderRadius: '12px', fontSize: '12px', marginBottom: '20px' }}>
                 <AlertTriangle size={16} style={{ display: 'inline-block', marginRight: '6px', verticalAlign: 'middle' }} />
                 {examError}
               </div>
@@ -508,12 +508,12 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '28px' }}>
                 {F1_EXAM_QUESTIONS.map((q) => (
                   <div key={q.id} style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '14px', padding: '18px' }}>
-                    <div style={{ color: '#fff', fontSize: '14px', fontWeight: 700, marginBottom: '12px' }}>
+                    <div style={{ color: '#fff', fontSize: '13px', fontWeight: 700, marginBottom: '12px' }}>
                       Question {q.id}: {q.question}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {q.options.map((opt) => (
-                        <label key={opt.key} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                        <label key={opt.key} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                           <input 
                             type="radio" 
                             name={`exam_${q.id}`} 
@@ -532,7 +532,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
               <button
                 type="submit"
                 className="btn-gold-accent"
-                style={{ width: '100%', justifyContent: 'center', padding: '16px', fontSize: '14px' }}
+                style={{ width: '100%', justifyContent: 'center', padding: '16px', fontSize: '13px' }}
               >
                 SUBMIT EXAM & GENERATE FIA CERTIFICATE <CheckCircle2 size={18} />
               </button>
@@ -546,7 +546,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.92)',
+          backgroundColor: 'var(--glass-overlay)',
           backdropFilter: 'blur(20px)',
           zIndex: 99999,
           display: 'flex',
@@ -555,7 +555,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
           padding: '20px'
         }}>
           <div className="glass-card custom-scrollbar" data-lenis-prevent="true" style={{
-            backgroundColor: '#0a0c14',
+            backgroundColor: 'var(--glass-panel)',
             border: '1px solid rgba(0, 240, 255, 0.4)',
             borderRadius: '24px',
             maxWidth: '680px',
@@ -590,7 +590,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                 <Radio size={24} color="#00f0ff" />
               </div>
               <div>
-                <h3 style={{ color: '#fff', fontSize: '20px', fontWeight: 800, margin: 0, fontFamily: 'var(--font-display)' }}>
+                <h3 style={{ color: '#fff', fontSize: '18px', fontWeight: 800, margin: 0, fontFamily: 'var(--font-display)' }}>
                   MERCEDES AMG F1 W11 LIVE PIT WALL RADIO
                 </h3>
                 <p style={{ color: '#00f0ff', fontSize: '12px', margin: 0, fontWeight: 600 }}>
@@ -626,7 +626,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                     </span>
                     <span style={{ color: 'rgba(255,255,255,0.4)' }}>{msg.time}</span>
                   </div>
-                  <div style={{ color: '#fff', fontSize: '13px', lineHeight: 1.4 }}>
+                  <div style={{ color: '#fff', fontSize: '12px', lineHeight: 1.4 }}>
                     "{msg.text}"
                   </div>
                 </div>
@@ -647,7 +647,7 @@ export default function F1PinnacleSection({ onOpenUnifiedBooking, currentUser })
                   border: '1px solid rgba(0, 240, 255, 0.3)',
                   borderRadius: '12px',
                   color: '#fff',
-                  fontSize: '13px',
+                  fontSize: '12px',
                   outline: 'none'
                 }}
               />

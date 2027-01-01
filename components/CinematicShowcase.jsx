@@ -32,7 +32,7 @@ export default function CinematicShowcase({ onOpenUnifiedBooking }) {
       position: 'relative',
       width: '100%',
       minHeight: '80vh',
-      backgroundColor: '#040507',
+      backgroundColor: 'transparent',
       overflow: 'hidden',
       display: 'flex',
       alignItems: 'center',
@@ -84,7 +84,7 @@ export default function CinematicShowcase({ onOpenUnifiedBooking }) {
 
         <h2 style={{
           fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(36px, 6vw, 68px)',
+          fontSize: 'clamp(30px, 5vw, 56px)',
           fontWeight: 900,
           color: '#ffffff',
           textTransform: 'uppercase',
@@ -96,7 +96,7 @@ export default function CinematicShowcase({ onOpenUnifiedBooking }) {
           PURE ENGINE SOUND & <span style={{ color: 'transparent', WebkitTextStroke: '1.5px #ffffff', background: 'linear-gradient(90deg, #ffffff 0%, #00f0ff 100%)', WebkitBackgroundClip: 'text' }}>UNBRIDLED VELOCITY</span>
         </h2>
 
-        <p style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: 'clamp(15px, 2vw, 18px)', maxWidth: '700px', margin: '0 auto 36px', lineHeight: 1.6 }}>
+        <p style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: 'clamp(14px, 1.6vw, 16px)', maxWidth: '700px', margin: '0 auto 36px', lineHeight: 1.6 }}>
           Feel the raw acoustic horsepower and active aerodynamics of world-class hypercars on FIA-sanctioned race tracks.
         </p>
 
@@ -106,7 +106,7 @@ export default function CinematicShowcase({ onOpenUnifiedBooking }) {
           <button
             onClick={() => onOpenUnifiedBooking && onOpenUnifiedBooking()}
             className="btn-gold-accent"
-            style={{ padding: '16px 36px', fontSize: '14px', fontWeight: 800 }}
+            style={{ padding: '16px 36px', fontSize: '13px', fontWeight: 800 }}
           >
             RESERVE TRACK SESSION NOW <ChevronRight size={18} />
           </button>

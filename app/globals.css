@@ -5,10 +5,18 @@
 :root {
   /* Supercar Luxury Dark Palette */
   --colors-canvas: #050608;
-  --colors-surface-glass: rgba(255, 255, 255, 0.035);
-  --colors-surface-glass-hover: rgba(255, 255, 255, 0.075);
+  --colors-surface-glass: rgba(255, 255, 255, 0.055);
+  --colors-surface-glass-hover: rgba(255, 255, 255, 0.095);
   --colors-surface-card: #0c0d14;
   --colors-surface-elevated: #121420;
+
+  /* Glass Layers */
+  --glass-nav: rgba(12, 14, 22, 0.55);
+  --glass-overlay: rgba(5, 6, 10, 0.6);
+  --glass-panel: rgba(22, 25, 38, 0.72);
+  --glass-field: rgba(255, 255, 255, 0.07);
+  --glass-chip: rgba(10, 12, 20, 0.5);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
   /* Accent Colors */
   --colors-neon-accent: #00f0ff;
@@ -17,7 +25,7 @@
   --colors-emerald: #10b981;
 
   /* Glass Borders & Glows */
-  --colors-glass-border: rgba(255, 255, 255, 0.12);
+  --colors-glass-border: rgba(255, 255, 255, 0.16);
   --colors-glass-border-hover: rgba(255, 255, 255, 0.32);
 
   /* Typography Colors */
@@ -52,11 +60,23 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  background-color: var(--colors-canvas);
+}
+
+/* Fixed colour glows that the glass surfaces blur and tint */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 55% at 10% 15%, rgba(0, 140, 200, 0.28) 0%, transparent 70%),
+    radial-gradient(45% 50% at 92% 35%, rgba(245, 183, 0, 0.15) 0%, transparent 70%),
+    radial-gradient(55% 55% at 55% 105%, rgba(82, 70, 200, 0.26) 0%, transparent 70%);
 }
 
 html, body {
-  background-color: var(--colors-canvas);
   color: var(--colors-primary);
   font-family: var(--font-body);
   font-weight: 400;
@@ -88,9 +108,10 @@ a {
 /* Glassmorphism Card Utility */
 .glass-card {
   background: var(--colors-surface-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid var(--colors-glass-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), var(--glass-highlight);
   border-radius: var(--rounded-glass);
   transition: transform 0.4s var(--ease-focus), background 0.4s var(--ease-focus), border-color 0.4s var(--ease-focus), box-shadow 0.4s var(--ease-focus);
   position: relative;
@@ -101,7 +122,7 @@ a {
   background: var(--colors-surface-glass-hover);
   border-color: var(--colors-glass-border-hover);
   transform: translateY(-6px) scale(1.005);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.05), var(--glass-highlight);
 }
 
 /* Glass Pill Tag */
@@ -111,7 +132,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--rounded-pill);
   padding: 6px 16px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -129,7 +150,7 @@ a {
   border-radius: var(--rounded-pill);
   color: var(--colors-primary);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -156,7 +177,7 @@ a {
   border: none;
   border-radius: var(--rounded-pill);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -172,6 +193,12 @@ a {
 .btn-gold-accent:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 10px 30px rgba(245, 183, 0, 0.5);
+}
+
+/* Native dropdown lists can't be translucent */
+select option {
+  background-color: #12141c;
+  color: #ffffff;
 }
 
 /* Glow Effect */

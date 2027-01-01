@@ -127,7 +127,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
         left: 0,
         width: '100%',
         height: '100vh',
-        backgroundColor: 'rgba(5, 6, 8, 0.96)',
+        backgroundColor: 'var(--glass-overlay)',
         backdropFilter: 'blur(28px)',
         zIndex: 300,
         display: 'flex',
@@ -145,7 +145,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
           width: '100%',
           maxWidth: '920px',
           maxHeight: '90vh',
-          backgroundColor: '#0c0d14',
+          backgroundColor: 'var(--glass-panel)',
           borderRadius: '24px',
           padding: '0px',
           position: 'relative',
@@ -164,7 +164,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
             position: 'absolute',
             top: '20px',
             right: '20px',
-            backgroundColor: 'rgba(0, 0, 0, 0.7)',
+            backgroundColor: 'var(--glass-chip)',
             backdropFilter: 'blur(10px)',
             border: '1px solid rgba(255, 255, 255, 0.2)',
             borderRadius: '50%',
@@ -219,7 +219,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
               alignItems: 'center',
               justifyContent: 'space-between',
               color: 'rgba(255, 255, 255, 0.9)',
-              fontSize: '13px',
+              fontSize: '12px',
               fontWeight: 700
             }}
           >
@@ -228,7 +228,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
               <span
                 onClick={() => setView('login')}
                 style={{
-                  fontSize: '13px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   color: view === 'onboarding' ? '#f5b700' : 'rgba(255, 255, 255, 0.7)',
                   cursor: 'pointer'
@@ -264,7 +264,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '34px',
+                fontSize: '29px',
                 fontWeight: 800,
                 color: '#ffffff',
                 lineHeight: 1.1,
@@ -276,7 +276,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
               DRIVE THE FUTURE
             </h2>
 
-            <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.5, maxWidth: '280px' }}>
+            <p style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.5, maxWidth: '280px' }}>
               Reserve & track hypercars worldwide.
             </p>
           </div>
@@ -340,10 +340,10 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
               >
                 <User size={30} color="#f5b700" />
               </div>
-              <h3 style={{ fontSize: '24px', fontFamily: 'var(--font-display)', fontWeight: 800, color: '#ffffff', marginBottom: '4px' }}>
+              <h3 style={{ fontSize: '21px', fontFamily: 'var(--font-display)', fontWeight: 800, color: '#ffffff', marginBottom: '4px' }}>
                 WELCOME, {currentUser.name}!
               </h3>
-              <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '24px' }}>
+              <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)', marginBottom: '24px' }}>
                 Account Active ({currentUser.email}) · VIP Telemetry Access Unlocked
               </p>
 
@@ -357,7 +357,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                   backgroundColor: 'rgba(255, 42, 42, 0.1)',
                   color: '#ff2a2a',
                   fontFamily: 'var(--font-display)',
-                  fontSize: '13px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -386,10 +386,10 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
               >
                 <Check size={28} color="#f5b700" />
               </div>
-              <h3 style={{ fontSize: '22px', fontFamily: 'var(--font-display)', fontWeight: 800, color: '#ffffff', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '19px', fontFamily: 'var(--font-display)', fontWeight: 800, color: '#ffffff', marginBottom: '8px' }}>
                 AUTHENTICATION SUCCESSFUL
               </h3>
-              <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>
+              <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
                 Logging in to Velocity EXO Telemetry Network...
               </p>
             </div>
@@ -401,7 +401,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '22px',
+                      fontSize: '19px',
                       fontWeight: 800,
                       color: '#ffffff',
                       lineHeight: 1.25,
@@ -431,7 +431,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                             borderRadius: '12px',
                             padding: '12px 14px',
                             color: '#ffffff',
-                            fontSize: '14px',
+                            fontSize: '13px',
                             outline: 'none',
                             transition: 'all 0.2s ease'
                           }}
@@ -458,7 +458,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                             borderRadius: '12px',
                             padding: '12px 40px 12px 14px',
                             color: '#ffffff',
-                            fontSize: '14px',
+                            fontSize: '13px',
                             outline: 'none'
                           }}
                         />
@@ -524,7 +524,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                         border: 'none',
                         borderRadius: '24px',
                         padding: '14px',
-                        fontSize: '14px',
+                        fontSize: '13px',
                         fontWeight: 800,
                         fontFamily: 'var(--font-display)',
                         cursor: 'pointer',
@@ -589,7 +589,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                   </div>
 
                   {/* Switch to Signup Link */}
-                  <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>
+                  <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
                     Don't have an account?{' '}
                     <span
                       onClick={() => setView('signup')}
@@ -607,7 +607,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '22px',
+                      fontSize: '19px',
                       fontWeight: 800,
                       color: '#ffffff',
                       lineHeight: 1.25,
@@ -636,7 +636,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                           borderRadius: '12px',
                           padding: '10px 14px',
                           color: '#ffffff',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           outline: 'none'
                         }}
                       />
@@ -660,7 +660,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                           borderRadius: '12px',
                           padding: '10px 14px',
                           color: '#ffffff',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           outline: 'none'
                         }}
                       />
@@ -684,7 +684,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                           borderRadius: '12px',
                           padding: '10px 14px',
                           color: '#ffffff',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           outline: 'none'
                         }}
                       />
@@ -708,7 +708,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                           borderRadius: '12px',
                           padding: '10px 14px',
                           color: '#ffffff',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           outline: 'none'
                         }}
                       />
@@ -740,7 +740,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                         border: 'none',
                         borderRadius: '24px',
                         padding: '13px',
-                        fontSize: '14px',
+                        fontSize: '13px',
                         fontWeight: 800,
                         fontFamily: 'var(--font-display)',
                         cursor: 'pointer',
@@ -753,7 +753,7 @@ export default function AuthModal({ isOpen, onClose, currentUser, onLogout }) {
                   </form>
 
                   {/* Switch to Login Link */}
-                  <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>
+                  <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
                     Already have an account?{' '}
                     <span
                       onClick={() => setView('login')}

@@ -99,7 +99,7 @@ export default function BlogSection() {
       style={{
         paddingTop: 'var(--spacing-section)',
         paddingBottom: 'var(--spacing-section)',
-        backgroundColor: 'var(--colors-canvas)',
+        backgroundColor: 'transparent',
         position: 'relative'
       }}
     >
@@ -115,7 +115,7 @@ export default function BlogSection() {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '32px',
+                fontSize: '27px',
                 fontWeight: 800,
                 color: 'var(--colors-primary)',
                 textTransform: 'uppercase',
@@ -126,7 +126,7 @@ export default function BlogSection() {
             </h2>
           </div>
 
-          <p style={{ color: 'var(--colors-body)', maxWidth: '380px', fontSize: '14px' }}>
+          <p style={{ color: 'var(--colors-body)', maxWidth: '380px', fontSize: '13px' }}>
             Read in-depth technical analysis, track telemetry guides, and supercar rental insights from our engineering leads.
           </p>
         </div>
@@ -180,7 +180,7 @@ export default function BlogSection() {
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '20px',
+                    fontSize: '18px',
                     fontWeight: 800,
                     lineHeight: 1.2,
                     color: 'var(--colors-primary)',
@@ -191,7 +191,7 @@ export default function BlogSection() {
                   {blog.title}
                 </h3>
 
-                <p style={{ fontSize: '14px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
+                <p style={{ fontSize: '13px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
                   {blog.summary}
                 </p>
               </div>
@@ -228,7 +228,7 @@ export default function BlogSection() {
             left: 0,
             width: '100%',
             height: '100vh',
-            backgroundColor: 'rgba(6, 6, 8, 0.94)',
+            backgroundColor: 'var(--glass-overlay)',
             backdropFilter: 'blur(24px)',
             zIndex: 250,
             display: 'flex',
@@ -244,7 +244,7 @@ export default function BlogSection() {
               width: '100%',
               maxWidth: '780px',
               maxHeight: '88vh',
-              backgroundColor: 'rgba(22, 24, 34, 0.98)',
+              backgroundColor: 'var(--glass-panel)',
               padding: '40px',
               position: 'relative',
               overflowY: 'auto'
@@ -273,7 +273,7 @@ export default function BlogSection() {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '28px',
+                fontSize: '24px',
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 marginTop: '12px',
@@ -283,7 +283,7 @@ export default function BlogSection() {
               {selectedBlog.title}
             </h2>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '20px', fontSize: '13px', color: 'var(--colors-muted)', marginBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '20px', fontSize: '12px', color: 'var(--colors-muted)', marginBottom: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '16px' }}>
               <span>BY {selectedBlog.author.toUpperCase()} ({selectedBlog.role})</span>
               <span>•</span>
               <span>{selectedBlog.date}</span>
@@ -304,7 +304,7 @@ export default function BlogSection() {
             />
 
             {/* Article Content */}
-            <div style={{ fontSize: '16px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+            <div style={{ fontSize: '15px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
               {selectedBlog.fullContent}
             </div>
 

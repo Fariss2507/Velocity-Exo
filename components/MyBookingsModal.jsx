@@ -186,7 +186,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
         left: 0,
         width: '100%',
         height: '100vh',
-        backgroundColor: 'rgba(5, 6, 8, 0.96)',
+        backgroundColor: 'var(--glass-overlay)',
         backdropFilter: 'blur(28px)',
         zIndex: 9999,
         display: 'flex',
@@ -204,7 +204,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
           width: '100%',
           maxWidth: '850px',
           maxHeight: '88vh',
-          backgroundColor: '#0c0d14',
+          backgroundColor: 'var(--glass-panel)',
           borderRadius: '24px',
           padding: '36px',
           position: 'relative',
@@ -239,10 +239,10 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
 
         {/* Modal Header */}
         <div style={{ marginBottom: '28px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '20px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 800, color: '#fff', marginBottom: '6px' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, color: '#fff', marginBottom: '6px' }}>
             MY TRACK GARAGE & BOOKINGS
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', margin: 0 }}>
+          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px', margin: 0 }}>
             Driver Account: <span style={{ color: '#f5b700', fontWeight: 700 }}>{currentUser?.name || 'Registered Driver'}</span> {currentUser?.email ? `(${currentUser.email})` : ''}
           </p>
         </div>
@@ -261,10 +261,10 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
           }}>
             <ShieldAlert color="#ff4d4d" size={28} style={{ flexShrink: 0, marginTop: '2px' }} />
             <div style={{ flex: 1 }}>
-              <div style={{ color: '#ff4d4d', fontSize: '14px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>
+              <div style={{ color: '#ff4d4d', fontSize: '13px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>
                 ⚠️ 7-DAY BOOKING SUSPENSION PENALTY ACTIVE
               </div>
-              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '13px', lineHeight: 1.5, margin: '0 0 10px 0' }}>
+              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '12px', lineHeight: 1.5, margin: '0 0 10px 0' }}>
                 You recently cancelled a booking session. Under velocity track regulations, your account is suspended from making any new supercar, track, or assistant bookings for 7 days.
               </p>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
@@ -322,12 +322,12 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: '#f5b700' }}>
             <Activity className="animate-spin" size={32} style={{ margin: '0 auto', marginBottom: '16px' }} />
-            <p style={{ fontSize: '14px', fontWeight: 600 }}>Syncing Telemetry Garage Data...</p>
+            <p style={{ fontSize: '13px', fontWeight: 600 }}>Syncing Telemetry Garage Data...</p>
           </div>
         ) : bookings.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'rgba(255,255,255,0.4)' }}>
             <Car size={48} style={{ margin: '0 auto', opacity: 0.3, marginBottom: '16px' }} />
-            <p style={{ fontSize: '16px', fontWeight: 600 }}>No active track or supercar reservations found in your garage.</p>
+            <p style={{ fontSize: '15px', fontWeight: 600 }}>No active track or supercar reservations found in your garage.</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -361,7 +361,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                     }}>
                       {booking.bookingType === 'coaching' ? 'COACHING & TELEMETRY' : 'HYPERCAR TRACK EXPERIENCE'}
                     </span>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#fff', margin: 0 }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '19px', fontWeight: 800, color: '#fff', margin: 0 }}>
                       {booking.carName}
                     </h3>
                   </div>
@@ -369,7 +369,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div style={{ textAlign: 'right' }}>
                       <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', display: 'block' }}>Status</span>
-                      <span style={{ fontSize: '13px', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <ShieldCheck size={14} /> CONFIRMED
                       </span>
                     </div>
@@ -411,7 +411,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   paddingTop: '16px'
                 }}>
                   {/* Driver Name */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px' }}>
                     <User size={16} color="#00f0ff" />
                     <div>
                       <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', display: 'block' }}>DRIVER NAME</span>
@@ -420,7 +420,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   </div>
 
                   {/* Specialist / Assistant Name */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px' }}>
                     <ShieldCheck size={16} color="#f5b700" />
                     <div>
                       <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', display: 'block' }}>SPECIALIST COACH</span>
@@ -431,7 +431,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   </div>
 
                   {/* Track Location */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px' }}>
                     <MapPin size={16} color="#00f0ff" />
                     <div>
                       <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', display: 'block' }}>TRACK CIRCUIT</span>
@@ -440,7 +440,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   </div>
 
                   {/* Date & Time */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px' }}>
                     <Calendar size={16} color="#f5b700" />
                     <div>
                       <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', display: 'block' }}>RESERVED DATE & TIME</span>
@@ -463,7 +463,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
           left: 0,
           width: '100vw',
           height: '100vh',
-          backgroundColor: 'rgba(0, 0, 0, 0.88)',
+          backgroundColor: 'var(--glass-overlay)',
           backdropFilter: 'blur(20px)',
           zIndex: 999999,
           display: 'flex',
@@ -472,7 +472,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
           padding: '20px'
         }}>
           <div style={{
-            backgroundColor: '#0f111a',
+            backgroundColor: 'var(--glass-panel)',
             border: '1px solid rgba(255, 50, 50, 0.4)',
             borderRadius: '24px',
             maxWidth: '520px',
@@ -496,11 +496,11 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
               <AlertTriangle size={28} color="#ff4d4d" />
             </div>
 
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, color: '#fff', textAlign: 'center', margin: '0 0 12px 0' }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 800, color: '#fff', textAlign: 'center', margin: '0 0 12px 0' }}>
               CANCEL BOOKING & 7-DAY PENALTY
             </h3>
 
-            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', lineHeight: 1.6, textAlign: 'center', marginBottom: '20px' }}>
+            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', lineHeight: 1.6, textAlign: 'center', marginBottom: '20px' }}>
               Are you sure you want to cancel your reservation for <strong style={{ color: '#fff' }}>{cancellingBooking.carName}</strong> on <strong style={{ color: '#f5b700' }}>{cancellingBooking.date}</strong>?
             </p>
 
@@ -531,7 +531,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   border: '1px solid rgba(255,255,255,0.15)',
                   color: '#fff',
                   fontWeight: 700,
-                  fontSize: '13px',
+                  fontSize: '12px',
                   cursor: 'pointer'
                 }}
               >
@@ -548,7 +548,7 @@ export default function MyBookingsModal({ isOpen, onClose, currentUser }) {
                   border: 'none',
                   color: '#fff',
                   fontWeight: 800,
-                  fontSize: '13px',
+                  fontSize: '12px',
                   cursor: 'pointer',
                   boxShadow: '0 10px 20px rgba(255,77,77,0.3)'
                 }}

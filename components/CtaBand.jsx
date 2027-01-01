@@ -10,7 +10,7 @@ export default function CtaBand({ onOpenContact }) {
         width: '100%',
         paddingTop: '80px',
         paddingBottom: '80px',
-        backgroundColor: 'var(--colors-canvas)',
+        backgroundColor: 'transparent',
         overflow: 'hidden'
       }}
     >
@@ -48,7 +48,7 @@ export default function CtaBand({ onOpenContact }) {
         <h2
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '32px', /* Proportional 32px title */
+            fontSize: '27px', /* Proportional 32px title */
             fontWeight: 800,
             lineHeight: 1.15,
             color: 'var(--colors-primary)',
@@ -63,7 +63,7 @@ export default function CtaBand({ onOpenContact }) {
         <p
           style={{
             fontFamily: 'var(--font-body)',
-            fontSize: '16px',
+            fontSize: '15px',
             fontWeight: 300,
             color: 'var(--colors-body)',
             maxWidth: '480px',
@@ -76,7 +76,7 @@ export default function CtaBand({ onOpenContact }) {
         <button
           onClick={onOpenContact}
           className="btn-glass-primary"
-          style={{ padding: '12px 24px', fontSize: '13px' }}
+          style={{ padding: '12px 24px', fontSize: '12px' }}
         >
           BOOK PRIVATE CONSULTATION <ArrowRight size={16} />
         </button>

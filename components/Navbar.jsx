@@ -31,8 +31,8 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
         width: '100%',
         height: '80px',
         zIndex: 100,
-        backgroundColor: scrolled ? 'rgba(5, 6, 8, 0.92)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(24px)' : 'none',
+        backgroundColor: scrolled ? 'var(--glass-nav)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(24px) saturate(160%)' : 'none',
         borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid transparent',
         boxShadow: scrolled ? '0 10px 30px rgba(0,0,0,0.5)' : 'none',
         transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -107,7 +107,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
             <span
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '22px',
+                fontSize: '19px',
                 fontWeight: 800,
                 color: '#ffffff',
                 letterSpacing: '-0.5px',
@@ -123,7 +123,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '26px' }}>
+        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -135,9 +135,10 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
                   border: 'none',
                   color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.65)',
                   fontFamily: 'var(--font-body)',
-                  fontSize: '12px',
+                  fontSize: '11px',
                   fontWeight: isActive ? 800 : 600,
-                  letterSpacing: '1px',
+                  letterSpacing: '0.6px',
+                  whiteSpace: 'nowrap',
                   textTransform: 'uppercase',
                   cursor: 'pointer',
                   padding: '8px 12px',
@@ -155,7 +156,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
         </nav>
 
         {/* Right Action CTA Buttons */}
-        <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '10px', whiteSpace: 'nowrap' }}>
           {currentUser && (
             <button
               onClick={onOpenMyBookings}
@@ -234,7 +235,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
             left: 0,
             width: '100%',
             height: 'calc(100vh - 80px)',
-            backgroundColor: 'rgba(5, 6, 8, 0.96)',
+            backgroundColor: 'rgba(12, 14, 22, 0.94)',
             backdropFilter: 'blur(24px)',
             zIndex: 99,
             padding: '32px 24px',
@@ -255,7 +256,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
                 border: 'none',
                 color: '#ffffff',
                 fontFamily: 'var(--font-display)',
-                fontSize: '20px',
+                fontSize: '18px',
                 fontWeight: 800,
                 textAlign: 'left',
                 textTransform: 'uppercase',
@@ -282,7 +283,7 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
                 color: '#f5b700',
                 padding: '12px',
                 borderRadius: '12px',
-                fontSize: '13px',
+                fontSize: '12px',
                 fontWeight: 800,
                 cursor: 'pointer',
                 textAlign: 'center'
@@ -306,7 +307,18 @@ export default function Navbar({ onOpenContact, onOpenAuth, onOpenMyBookings, cu
       )}
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 1480px) {
+          nav.desktop-nav button {
+            padding: 8px 7px !important;
+            letter-spacing: 0.1px !important;
+          }
+          div.desktop-nav button {
+            padding: 9px 14px !important;
+            font-family: var(--font-body) !important;
+            font-size: 11px !important;
+          }
+        }
+        @media (max-width: 1260px) {
           .desktop-nav {
             display: none !important;
           }

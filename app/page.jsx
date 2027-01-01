@@ -63,9 +63,8 @@ export default function HomePage() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const runLenis = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(runLenis);
 
     gsap.ticker.lagSmoothing(0);
 
@@ -89,6 +88,7 @@ export default function HomePage() {
     window.addEventListener('scroll', handleScroll);
 
     return () => {
+      gsap.ticker.remove(runLenis);
       lenis.destroy();
       window.removeEventListener('scroll', handleScroll);
     };
@@ -106,7 +106,7 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#050608', minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh' }}>
       {/* Navbar */}
       <Navbar
         onOpenContact={() => openUnifiedBooking()}

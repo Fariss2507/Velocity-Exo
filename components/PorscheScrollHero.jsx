@@ -7,87 +7,202 @@ import { ArrowDown, Gauge, Wind } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FRAME_COUNT = 232;
+const FRAME_W = 1280;
+const FRAME_H = 720;
+const WINDOW = 16; // decoded frames kept ready on each side of the current one
+const KEY_STEP = 12; // every 12th frame stays decoded, as a fallback for fast flicks
+const MAX_DECODES = 6;
+const MAX_FETCHES = 6;
+
+const frameUrl = (n) => `/porsche-frames/${String(n + 1).padStart(3, '0')}.webp`;
+
+// Plays the image sequence on a canvas. Everything lives in plain variables, never in React state,
+// so scrolling causes no re-renders. Images are decoded off the main thread before they are needed.
+function createSequence(canvas, step) {
+  const ctx = canvas.getContext('2d');
+  const count = Math.ceil(FRAME_COUNT / step);
+  const blobs = new Array(count);
+  const bitmaps = new Array(count);
+  const decoding = new Set();
+  const abort = new AbortController();
+  let target = 0;
+  let drawn = -1;
+  let disposed = false;
+
+  const isWanted = (i) => i % KEY_STEP === 0 || Math.abs(i - target) <= WINDOW;
+
+  const draw = () => {
+    let best = -1;
+    for (let d = 0; d < count && best < 0; d++) {
+      if (bitmaps[target - d]) best = target - d;
+      else if (bitmaps[target + d]) best = target + d;
+    }
+    if (best < 0 || best === drawn) return;
+    ctx.drawImage(bitmaps[best], 0, 0, FRAME_W, FRAME_H);
+    drawn = best;
+  };
+
+  const decode = async (i) => {
+    decoding.add(i);
+    try {
+      const bitmap = await createImageBitmap(blobs[i]);
+      if (disposed || !isWanted(i)) bitmap.close();
+      else {
+        bitmaps[i] = bitmap;
+        draw();
+      }
+    } catch {
+      blobs[i] = undefined; // unreadable frame: the nearest one is shown instead
+    }
+    decoding.delete(i);
+    pump();
+  };
+
+  const pump = () => {
+    if (disposed) return;
+    const tryDecode = (i) => {
+      if (blobs[i] && !bitmaps[i] && !decoding.has(i) && decoding.size < MAX_DECODES) decode(i);
+    };
+    for (let d = 0; d <= WINDOW; d++) {
+      tryDecode(target + d);
+      tryDecode(target - d);
+    }
+    for (let i = 0; i < count; i += KEY_STEP) tryDecode(i);
+  };
+
+  // Download coarse to fine, so the whole animation is scrubbable early and then sharpens up
+  const queue = [];
+  const queued = new Set();
+  for (const gap of [KEY_STEP, 4, 2, 1]) {
+    for (let i = 0; i < count; i += gap) {
+      if (!queued.has(i)) {
+        queued.add(i);
+        queue.push(i);
+      }
+    }
+  }
+  const fetchNext = async () => {
+    while (queue.length && !disposed) {
+      const i = queue.shift();
+      try {
+        const res = await fetch(frameUrl(i * step), { signal: abort.signal });
+        if (res.ok) {
+          blobs[i] = await res.blob();
+          pump();
+        }
+      } catch {
+        // aborted or offline: skip this frame
+      }
+    }
+  };
+  for (let n = 0; n < MAX_FETCHES; n++) fetchNext();
+
+  return {
+    seek(progress) {
+      const next = Math.round(progress * (count - 1));
+      if (next === target) return;
+      target = next;
+      for (let i = 0; i < count; i++) {
+        if (bitmaps[i] && !isWanted(i)) {
+          bitmaps[i].close();
+          bitmaps[i] = undefined;
+        }
+      }
+      draw();
+      pump();
+    },
+    destroy() {
+      disposed = true;
+      abort.abort();
+      bitmaps.forEach((b) => b?.close());
+      bitmaps.length = 0;
+    }
+  };
+}
+
 export default function PorscheScrollHero() {
   const containerRef = useRef(null);
+  const stageRef = useRef(null);
+  const frameCanvasRef = useRef(null);
+  const shadeRef = useRef(null);
   const textRef = useRef(null);
-  const specsRef = useRef(null);
   const scrollIndicatorRef = useRef(null);
   const snowCanvasRef = useRef(null);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    // Phones load every second frame: half the download, same motion
+    const sequence = createSequence(frameCanvasRef.current, window.innerWidth < 768 ? 2 : 1);
 
-    // Simple, clean GSAP ScrollTrigger to lift text & specs smoothly as user scrolls past hero
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container,
-        start: 'top top',
-        end: '+=100%',
-        pin: false,
-        scrub: 0.8
-      }
-    });
-
-    tl.to([textRef.current, specsRef.current, scrollIndicatorRef.current], {
-      opacity: 0,
-      y: -60,
-      stagger: 0.04,
-      ease: 'power2.out'
-    });
-
-    // Snow Canvas Particle Overlay
+    // Snow overlay, drawn only while the hero is on screen
     const canvas = snowCanvasRef.current;
-    let snowFrameId;
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      const resizeCanvas = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      };
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+    const ctx = canvas.getContext('2d');
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-      const particlesCount = 40;
-      const particles = Array.from({ length: particlesCount }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        radius: Math.random() * 1.8 + 0.6,
-        speedX: Math.random() * 1.0 - 0.5,
-        speedY: Math.random() * 1.5 + 0.6,
-        opacity: Math.random() * 0.4 + 0.2
-      }));
+    const particles = Array.from({ length: 40 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 1.8 + 0.6,
+      speedX: Math.random() * 1.0 - 0.5,
+      speedY: Math.random() * 1.5 + 0.6,
+      opacity: Math.random() * 0.4 + 0.2
+    }));
 
-      const renderSnow = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((p) => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
-          ctx.fill();
+    const renderSnow = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+        ctx.fill();
 
-          p.x += p.speedX;
-          p.y += p.speedY;
+        p.x += p.speedX;
+        p.y += p.speedY;
 
-          if (p.y > canvas.height) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+    };
+    const snowObserver = new IntersectionObserver(([entry]) => {
+      gsap.ticker.remove(renderSnow);
+      if (entry.isIntersecting) gsap.ticker.add(renderSnow);
+    });
+    snowObserver.observe(containerRef.current);
+
+    const gsapContext = gsap.context(() => {
+      const playhead = { progress: 0 };
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: '+=250%',
+            pin: stageRef.current,
+            anticipatePin: 1,
+            scrub: 0.4,
+            invalidateOnRefresh: true
           }
-        });
-        snowFrameId = requestAnimationFrame(renderSnow);
-      };
-
-      renderSnow();
-
-      return () => {
-        cancelAnimationFrame(snowFrameId);
-        window.removeEventListener('resize', resizeCanvas);
-        ScrollTrigger.getAll().forEach((t) => t.kill());
-      };
-    }
+        })
+        .to(playhead, { progress: 1, duration: 1, onUpdate: () => sequence.seek(playhead.progress) }, 0)
+        .to(scrollIndicatorRef.current, { autoAlpha: 0, y: -20, duration: 0.1 }, 0)
+        .to(textRef.current, { autoAlpha: 0, y: -80, duration: 0.25 }, 0.12)
+        .to(shadeRef.current, { opacity: 0.45, duration: 0.35 }, 0.12);
+    });
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      gsapContext.revert();
+      snowObserver.disconnect();
+      gsap.ticker.remove(renderSnow);
+      window.removeEventListener('resize', resizeCanvas);
+      sequence.destroy();
     };
   }, []);
 
@@ -97,20 +212,18 @@ export default function PorscheScrollHero() {
       id="porsche-hero"
       style={{
         position: 'relative',
-        width: '100%',
-        height: '100vh',
-        backgroundColor: '#050608',
-        overflow: 'hidden'
+        width: '100%'
       }}
     >
-      {/* Silky 60FPS Smooth Continuous Video Playback (No Scroll Seeking) */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        src="/porsche-new-cut.mp4"
+      {/* Pinned stage: GSAP holds this in place while the frames play */}
+      <div ref={stageRef} style={{ position: 'relative', width: '100%', height: '100vh', backgroundColor: '#050608', overflow: 'hidden' }}>
+      {/* Porsche image sequence, driven by scroll. The first frame shows while the rest load. */}
+      <canvas
+        ref={frameCanvasRef}
+        width={FRAME_W}
+        height={FRAME_H}
+        role="img"
+        aria-label="White Porsche 911 GT3 RS driving towards the camera on a snowy mountain road"
         style={{
           position: 'absolute',
           top: 0,
@@ -118,7 +231,7 @@ export default function PorscheScrollHero() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: 'center center',
+          background: `url(${frameUrl(0)}) center / cover no-repeat`,
           zIndex: 1
         }}
       />
@@ -139,6 +252,7 @@ export default function PorscheScrollHero() {
 
       {/* Dark Ambient Contrast Overlay */}
       <div
+        ref={shadeRef}
         style={{
           position: 'absolute',
           top: 0,
@@ -174,7 +288,7 @@ export default function PorscheScrollHero() {
             <h1
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(40px, 6vw, 76px)',
+                fontSize: 'clamp(34px, 5vw, 62px)',
                 fontWeight: 900,
                 color: '#ffffff',
                 lineHeight: 1.05,
@@ -199,7 +313,7 @@ export default function PorscheScrollHero() {
             <p
               style={{
                 color: 'rgba(255, 255, 255, 0.85)',
-                fontSize: 'clamp(14px, 1.8vw, 17px)',
+                fontSize: 'clamp(13px, 1.5vw, 15px)',
                 lineHeight: 1.6,
                 fontWeight: 400,
                 maxWidth: '600px',
@@ -210,9 +324,9 @@ export default function PorscheScrollHero() {
             </p>
 
             {/* Quick Specs Badges Container */}
-            <div ref={specsRef} style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <div style={{
-                backgroundColor: 'rgba(10, 12, 18, 0.85)',
+                backgroundColor: 'var(--glass-chip)',
                 border: '1px solid rgba(255, 255, 255, 0.18)',
                 padding: '10px 18px',
                 borderRadius: '12px',
@@ -224,12 +338,12 @@ export default function PorscheScrollHero() {
                 <Gauge size={18} color="#f5b700" />
                 <div>
                   <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', display: 'block', fontWeight: 600 }}>MAX POWER</span>
-                  <span style={{ fontSize: '14px', fontWeight: 800, color: '#fff' }}>518 HP @ 9,000 RPM</span>
+                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>518 HP @ 9,000 RPM</span>
                 </div>
               </div>
 
               <div style={{
-                backgroundColor: 'rgba(10, 12, 18, 0.85)',
+                backgroundColor: 'var(--glass-chip)',
                 border: '1px solid rgba(255, 255, 255, 0.18)',
                 padding: '10px 18px',
                 borderRadius: '12px',
@@ -241,7 +355,7 @@ export default function PorscheScrollHero() {
                 <Wind size={18} color="#00f0ff" />
                 <div>
                   <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', display: 'block', fontWeight: 600 }}>ACTIVE DOWNFORCE</span>
-                  <span style={{ fontSize: '14px', fontWeight: 800, color: '#00f0ff' }}>860 KG @ 285 KM/H</span>
+                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#00f0ff' }}>860 KG @ 285 KM/H</span>
                 </div>
               </div>
             </div>
@@ -280,6 +394,7 @@ export default function PorscheScrollHero() {
             <span>SCROLL DOWN TO EXPLORE SUPERCAR FLEET</span>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

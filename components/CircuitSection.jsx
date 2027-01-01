@@ -161,7 +161,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
       style={{
         paddingTop: 'var(--spacing-section)',
         paddingBottom: 'var(--spacing-section)',
-        backgroundColor: 'var(--colors-canvas)',
+        backgroundColor: 'transparent',
         position: 'relative'
       }}
     >
@@ -177,7 +177,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '32px',
+                fontSize: '27px',
                 fontWeight: 800,
                 color: 'var(--colors-primary)',
                 textTransform: 'uppercase',
@@ -188,7 +188,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             </h2>
           </div>
 
-          <p style={{ color: 'var(--colors-body)', maxWidth: '420px', fontSize: '14px', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--colors-body)', maxWidth: '420px', fontSize: '13px', lineHeight: 1.6 }}>
             Choose from the world’s most iconic race circuits. Click on any circuit to view track layout diagrams, corner maps, and reserve private pit sessions.
           </p>
         </div>
@@ -267,7 +267,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                     letterSpacing: '1px',
                     color: '#ffffff',
                     textTransform: 'uppercase',
-                    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                    backgroundColor: 'var(--glass-chip)',
                     border: '1px solid rgba(255, 255, 255, 0.2)',
                     backdropFilter: 'blur(8px)',
                     padding: '4px 12px',
@@ -311,7 +311,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '22px',
+                    fontSize: '19px',
                     fontWeight: 800,
                     color: 'var(--colors-primary)',
                     textTransform: 'uppercase',
@@ -374,10 +374,10 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             gap: '20px'
           }}>
             <div style={{ maxWidth: '580px' }}>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 800, color: '#fff', margin: '0 0 6px 0', textTransform: 'uppercase' }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 800, color: '#fff', margin: '0 0 6px 0', textTransform: 'uppercase' }}>
                 EXPERIENCE FIA LAP TELEMETRY LIVE
               </h3>
-              <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '13px', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '12px', margin: 0, lineHeight: 1.5 }}>
                 Watch real-time apex speeds, DRS activation windows, and pitlane telemetry feeds live during your booked test drive sessions.
               </p>
             </div>
@@ -385,7 +385,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             <button
               onClick={() => onOpenUnifiedBooking && onOpenUnifiedBooking()}
               className="btn-gold-accent"
-              style={{ padding: '14px 28px', fontSize: '13px', whiteSpace: 'nowrap' }}
+              style={{ padding: '14px 28px', fontSize: '12px', whiteSpace: 'nowrap' }}
             >
               BOOK CIRCUIT TELEMETRY DRIVE
             </button>
@@ -403,7 +403,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             left: 0,
             width: '100%',
             height: '100vh',
-            backgroundColor: 'rgba(6, 6, 8, 0.95)',
+            backgroundColor: 'var(--glass-overlay)',
             backdropFilter: 'blur(24px)',
             zIndex: 250,
             display: 'flex',
@@ -419,7 +419,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
             style={{
               width: '100%',
               maxWidth: selectedCircuit.layoutMap ? '880px' : '720px',
-              backgroundColor: 'rgba(16, 18, 26, 0.98)',
+              backgroundColor: 'var(--glass-panel)',
               padding: '0px',
               position: 'relative',
               maxHeight: '90vh',
@@ -434,7 +434,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                 position: 'absolute',
                 top: '20px',
                 right: '20px',
-                backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                backgroundColor: 'var(--glass-chip)',
                 backdropFilter: 'blur(10px)',
                 border: '1px solid rgba(255, 255, 255, 0.3)',
                 borderRadius: '50%',
@@ -484,7 +484,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                 <span className="glass-pill" style={{ marginBottom: '6px' }}>
                   <Flag size={12} color="#00f0ff" /> {selectedCircuit.location}
                 </span>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 800, textTransform: 'uppercase', color: '#ffffff', lineHeight: 1.1 }}>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, textTransform: 'uppercase', color: '#ffffff', lineHeight: 1.1 }}>
                   {selectedCircuit.name}
                 </h2>
               </div>
@@ -509,16 +509,16 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                   >
                     <Check size={28} color="#00f0ff" />
                   </div>
-                  <h3 style={{ fontSize: '24px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <h3 style={{ fontSize: '21px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
                     TRACK SESSION BOOKED
                   </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
+                  <p style={{ fontSize: '13px', color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
                     Your pit garage reservation at **{selectedCircuit.name}** has been confirmed. A track instructor will finalize your telemetry briefing.
                   </p>
                 </div>
               ) : (
                 <div>
-                  <p style={{ fontSize: '14px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
                     {selectedCircuit.description}
                   </p>
 
@@ -529,15 +529,15 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '10px', marginBottom: '20px' }}>
                         <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                           <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>TRACK LENGTH</span>
-                          <p style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCircuit.length}</p>
+                          <p style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCircuit.length}</p>
                         </div>
                         <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                           <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>TURNS</span>
-                          <p style={{ fontSize: '15px', fontWeight: 800, color: '#00f0ff', marginTop: '2px' }}>{selectedCircuit.turns}</p>
+                          <p style={{ fontSize: '14px', fontWeight: 800, color: '#00f0ff', marginTop: '2px' }}>{selectedCircuit.turns}</p>
                         </div>
                         <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                           <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>STRAIGHT TOP SPEED</span>
-                          <p style={{ fontSize: '13px', fontWeight: 800, color: '#ff2a2a', marginTop: '4px' }}>{selectedCircuit.topSpeedTrack}</p>
+                          <p style={{ fontSize: '12px', fontWeight: 800, color: '#ff2a2a', marginTop: '4px' }}>{selectedCircuit.topSpeedTrack}</p>
                         </div>
                       </div>
 
@@ -555,7 +555,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                               padding: '10px 14px',
                               color: '#ffffff',
                               outline: 'none',
-                              fontSize: '13px'
+                              fontSize: '12px'
                             }}
                           />
                           <input
@@ -570,7 +570,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                               padding: '10px 14px',
                               color: '#ffffff',
                               outline: 'none',
-                              fontSize: '13px'
+                              fontSize: '12px'
                             }}
                           />
                         </div>
@@ -579,13 +579,13 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                           <select
                             name="car"
                             style={{
-                              backgroundColor: 'rgba(16, 18, 26, 1)',
+                              backgroundColor: 'var(--glass-field)',
                               border: '1px solid rgba(255,255,255,0.15)',
                               borderRadius: '8px',
                               padding: '10px 14px',
                               color: '#ffffff',
                               outline: 'none',
-                              fontSize: '13px'
+                              fontSize: '12px'
                             }}
                           >
                             <option value="gt3rs">Car: Porsche 911 GT3 RS</option>
@@ -606,7 +606,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                               padding: '10px 14px',
                               color: '#ffffff',
                               outline: 'none',
-                              fontSize: '13px',
+                              fontSize: '12px',
                               colorScheme: 'dark'
                             }}
                           />
@@ -620,13 +620,13 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                             required
                             style={{
                               width: '100%',
-                              backgroundColor: 'rgba(16, 18, 26, 1)',
+                              backgroundColor: 'var(--glass-field)',
                               border: '1px solid rgba(255,255,255,0.15)',
                               borderRadius: '8px',
                               padding: '10px 14px',
                               color: '#ffffff',
                               outline: 'none',
-                              fontSize: '13px'
+                              fontSize: '12px'
                             }}
                           >
                             <option value="">Select Professional Assistant</option>
@@ -640,7 +640,7 @@ export default function CircuitSection({ preSelectedAssistant, onOpenUnifiedBook
                         <button
                           type="submit"
                           className="btn-glass-primary"
-                          style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '13px', marginTop: '6px' }}
+                          style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '12px', marginTop: '6px' }}
                         >
                           RESERVE TRACK SESSION AT {selectedCircuit.name}
                         </button>

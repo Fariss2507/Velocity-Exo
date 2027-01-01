@@ -325,7 +325,7 @@ export default function UnifiedBookingModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(5, 6, 8, 0.92)',
+        backgroundColor: 'var(--glass-overlay)',
         backdropFilter: 'blur(24px)',
         zIndex: 9999,
         display: 'flex',
@@ -343,7 +343,7 @@ export default function UnifiedBookingModal({
           width: '100%',
           maxWidth: '920px',
           maxHeight: '92vh',
-          backgroundColor: '#0a0d14',
+          backgroundColor: 'var(--glass-panel)',
           borderRadius: '24px',
           border: '1px solid rgba(245, 183, 0, 0.3)',
           boxShadow: '0 30px 80px rgba(0,0,0,0.9), 0 0 50px rgba(245, 183, 0, 0.15)',
@@ -393,10 +393,10 @@ export default function UnifiedBookingModal({
             }}>
               <Lock size={36} color="#ff4d4d" />
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '30px', fontWeight: 800, color: '#ff4d4d', textTransform: 'uppercase', marginBottom: '16px' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '25px', fontWeight: 800, color: '#ff4d4d', textTransform: 'uppercase', marginBottom: '16px' }}>
               BOOKING ACCESS SUSPENDED — 7-DAY PENALTY ACTIVE
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '15px', maxWidth: '640px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '14px', maxWidth: '640px', margin: '0 auto 24px', lineHeight: 1.6 }}>
               You recently cancelled a track or supercar reservation. Under Velocity Track Regulations, a mandatory 7-day (168 hours) booking cooldown penalty has been applied to your driver profile.
             </p>
             <div style={{
@@ -410,7 +410,7 @@ export default function UnifiedBookingModal({
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>
                 PENALTY TIME REMAINING
               </div>
-              <div style={{ fontSize: '28px', fontWeight: 900, color: '#f5b700', fontFamily: 'var(--font-display)' }}>
+              <div style={{ fontSize: '24px', fontWeight: 900, color: '#f5b700', fontFamily: 'var(--font-display)' }}>
                 {penaltyInfo.days} Days : {penaltyInfo.hours} Hours : {penaltyInfo.minutes} Mins
               </div>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)', marginTop: '8px' }}>
@@ -431,7 +431,7 @@ export default function UnifiedBookingModal({
               <div style={{ color: '#00f0ff', fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>
                 ⚡ NEED IMMEDIATE BOOKING ACCESS? (PENALTY ALTERNATIVES)
               </div>
-              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', lineHeight: 1.5, marginBottom: '16px' }}>
+              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '12px', lineHeight: 1.5, marginBottom: '16px' }}>
                 Instead of waiting 7 days, you can instantly lift the suspension penalty using one of the options below:
               </p>
 
@@ -483,7 +483,7 @@ export default function UnifiedBookingModal({
                 border: '1px solid rgba(255,255,255,0.15)',
                 color: '#fff',
                 fontWeight: 700,
-                fontSize: '13px',
+                fontSize: '12px',
                 cursor: 'pointer'
               }}
             >
@@ -507,10 +507,10 @@ export default function UnifiedBookingModal({
             }}>
               <Check size={36} color="#00f0ff" />
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '30px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', marginBottom: '16px' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '25px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', marginBottom: '16px' }}>
               CONTRACT SIGNED & RESERVATION CONFIRMED!
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '15px', maxWidth: '620px', margin: '0 auto', lineHeight: 1.6 }}>
+            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '14px', maxWidth: '620px', margin: '0 auto', lineHeight: 1.6 }}>
               {bookingSuccess}
             </p>
           </div>
@@ -524,16 +524,16 @@ export default function UnifiedBookingModal({
                   SOLO DRIVER VERIFICATION STEP (2 / 3)
                 </span>
               </div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
                 TRACK SAFETY & HYPERCAR KNOWLEDGE QUIZ
               </h2>
-              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '14px', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', margin: 0, lineHeight: 1.5 }}>
                 Since you chose <strong style={{ color: '#00f0ff' }}>Solo Driver / By Own (No Specialist)</strong>, please confirm your motorsport safety know-how by answering these 3 quick questions.
               </p>
             </div>
 
             {quizError && (
-              <div style={{ backgroundColor: 'rgba(255,50,50,0.1)', border: '1px solid rgba(255,50,50,0.4)', color: '#ff4d4d', padding: '14px', borderRadius: '12px', fontSize: '13px', marginBottom: '20px', lineHeight: 1.5 }}>
+              <div style={{ backgroundColor: 'rgba(255,50,50,0.1)', border: '1px solid rgba(255,50,50,0.4)', color: '#ff4d4d', padding: '14px', borderRadius: '12px', fontSize: '12px', marginBottom: '20px', lineHeight: 1.5 }}>
                 <AlertCircle size={16} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
                 {quizError}
               </div>
@@ -543,19 +543,19 @@ export default function UnifiedBookingModal({
               
               {/* Q1 */}
               <div style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '14px', padding: '18px' }}>
-                <div style={{ color: '#fff', fontSize: '14px', fontWeight: 700, marginBottom: '12px' }}>
+                <div style={{ color: '#fff', fontSize: '13px', fontWeight: 700, marginBottom: '12px' }}>
                   1. What is the correct procedure when a Yellow Flag is displayed in your track sector?
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q1" value="a" checked={quizAnswers.q1 === 'a'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q1: e.target.value })} />
                     [A] Accelerate to pass slower cars before turn apex
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
                     <input type="radio" name="q1" value="b" checked={quizAnswers.q1 === 'b'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q1: e.target.value })} />
                     [B] Slow down, strictly no overtaking, and be prepared to alter racing line
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q1" value="c" checked={quizAnswers.q1 === 'c'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q1: e.target.value })} />
                     [C] Slam complete emergency stop in the middle of track
                   </label>
@@ -564,19 +564,19 @@ export default function UnifiedBookingModal({
 
               {/* Q2 */}
               <div style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '14px', padding: '18px' }}>
-                <div style={{ color: '#fff', fontSize: '14px', fontWeight: 700, marginBottom: '12px' }}>
+                <div style={{ color: '#fff', fontSize: '13px', fontWeight: 700, marginBottom: '12px' }}>
                   2. How should trail braking be executed into high-speed corners in high-downforce hypercars?
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q2" value="a" checked={quizAnswers.q2 === 'a'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q2: e.target.value })} />
                     [A] Lock 100% brakes while violently turning the steering wheel
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
                     <input type="radio" name="q2" value="b" checked={quizAnswers.q2 === 'b'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q2: e.target.value })} />
                     [B] Smoothly bleed off brake pressure as steering angle increases into corner turn-in
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q2" value="c" checked={quizAnswers.q2 === 'c'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q2: e.target.value })} />
                     [C] Never touch the brakes before cornering
                   </label>
@@ -585,19 +585,19 @@ export default function UnifiedBookingModal({
 
               {/* Q3 */}
               <div style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '14px', padding: '18px' }}>
-                <div style={{ color: '#fff', fontSize: '14px', fontWeight: 700, marginBottom: '12px' }}>
+                <div style={{ color: '#fff', fontSize: '13px', fontWeight: 700, marginBottom: '12px' }}>
                   3. In active aero hypercars (e.g. Porsche 911 GT3 RS / Ferrari SF90), when does DRS automatically close?
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#00f0ff', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
                     <input type="radio" name="q3" value="a" checked={quizAnswers.q3 === 'a'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q3: e.target.value })} />
                     [A] Instantly under heavy braking or lateral G steering input
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q3" value="b" checked={quizAnswers.q3 === 'b'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q3: e.target.value })} />
                     [B] Only when manually pressed by pit telemetry crew
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.8)', fontSize: '12px', cursor: 'pointer' }}>
                     <input type="radio" name="q3" value="c" checked={quizAnswers.q3 === 'c'} onChange={(e) => setQuizAnswers({ ...quizAnswers, q3: e.target.value })} />
                     [C] DRS stays 100% open through all corners
                   </label>
@@ -617,7 +617,7 @@ export default function UnifiedBookingModal({
                   border: '1px solid rgba(255,255,255,0.15)',
                   color: '#fff',
                   fontWeight: 700,
-                  fontSize: '13px',
+                  fontSize: '12px',
                   cursor: 'pointer'
                 }}
               >
@@ -634,7 +634,7 @@ export default function UnifiedBookingModal({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  fontSize: '14px'
+                  fontSize: '13px'
                 }}
               >
                 VERIFY KNOWLEDGE & PROCEED TO CONTRACT
@@ -652,10 +652,10 @@ export default function UnifiedBookingModal({
                   OFFICIAL TRACK LIABILITY & SAFETY CONTRACT (STEP {selectedAssistantId === 'solo' ? '3 / 3' : '2 / 2'})
                 </span>
               </div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
                 VELOCITY EXOTICS DRIVER INDEMNITY AGREEMENT
               </h2>
-              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', margin: 0 }}>
+              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '12px', margin: 0 }}>
                 Please review the motorsport safety rules and sign below to authorize your session for <strong style={{ color: '#f5b700' }}>{selectedCar}</strong> at <strong style={{ color: '#00f0ff' }}>{selectedCircuit}</strong>.
               </p>
             </div>
@@ -673,28 +673,28 @@ export default function UnifiedBookingModal({
               color: 'rgba(255,255,255,0.75)',
               lineHeight: 1.6
             }} className="custom-scrollbar">
-              <h4 style={{ color: '#fff', fontSize: '13px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
+              <h4 style={{ color: '#fff', fontSize: '12px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
                 1. FIA SAFETY GEAR & HELMET COMPLIANCE
               </h4>
               <p style={{ marginBottom: '12px' }}>
                 Driver agrees to wear an approved Snell SA2020 or FIA 8859 certified helmet, flame-resistant racing suit, and HANS device at all times while operating hypercars on track circuit grounds.
               </p>
 
-              <h4 style={{ color: '#fff', fontSize: '13px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
+              <h4 style={{ color: '#fff', fontSize: '12px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
                 2. PITLANE & TELEMETRY SPEED LIMITS
               </h4>
               <p style={{ marginBottom: '12px' }}>
                 Maximum pitlane velocity is strictly capped at 60 km/h. Live telemetry telemetry telemetry data is transmitted to pit engineers. Over-revving engine past 9,200 RPM outside track straights is prohibited.
               </p>
 
-              <h4 style={{ color: '#fff', fontSize: '13px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
+              <h4 style={{ color: '#fff', fontSize: '12px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
                 3. TRACK DAMAGE & INDEMNITY WAIVER
               </h4>
               <p style={{ marginBottom: '12px' }}>
                 Driver acknowledges that high-speed motorsport carries inherent risks. Driver assumes responsibility for vehicle splitters, carbon monocoque, and barrier damage caused by reckless departure from designated racing lines.
               </p>
 
-              <h4 style={{ color: '#fff', fontSize: '13px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
+              <h4 style={{ color: '#fff', fontSize: '12px', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase' }}>
                 4. HEALTH & SOBRIETY DECLARATION
               </h4>
               <p>
@@ -717,11 +717,11 @@ export default function UnifiedBookingModal({
                   style={{
                     width: '100%',
                     padding: '12px 14px',
-                    backgroundColor: '#12141c',
+                    backgroundColor: 'var(--glass-field)',
                     border: '1px solid rgba(245, 183, 0, 0.4)',
                     borderRadius: '10px',
                     color: '#f5b700',
-                    fontSize: '15px',
+                    fontSize: '14px',
                     fontWeight: 700,
                     fontFamily: 'var(--font-mono)',
                     outline: 'none'
@@ -754,7 +754,7 @@ export default function UnifiedBookingModal({
                   border: '1px solid rgba(255,255,255,0.15)',
                   color: '#fff',
                   fontWeight: 700,
-                  fontSize: '13px',
+                  fontSize: '12px',
                   cursor: 'pointer'
                 }}
               >
@@ -772,7 +772,7 @@ export default function UnifiedBookingModal({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '10px',
-                  fontSize: '14px',
+                  fontSize: '13px',
                   fontWeight: 800,
                   opacity: (!agreedToTerms || !typedSignature || isSubmitting) ? 0.4 : 1,
                   cursor: (!agreedToTerms || !typedSignature || isSubmitting) ? 'not-allowed' : 'pointer'
@@ -800,10 +800,10 @@ export default function UnifiedBookingModal({
                   UNIFIED 3-IN-1 HYPERCAR TRACK PACKAGE
                 </span>
               </div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '30px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '25px', fontWeight: 800, color: '#fff', textTransform: 'uppercase', margin: '4px 0 8px 0' }}>
                 RESERVE YOUR <span style={{ color: '#00f0ff' }}>CAR</span> + <span style={{ color: '#f5b700' }}>TRACK</span> + <span style={{ color: '#ff4d4d' }}>SPECIALIST / SOLO</span>
               </h2>
-              <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', margin: 0 }}>
+              <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px', margin: 0 }}>
                 Select your hypercar, test track circuit, and specialist coach or solo driver slot.
               </p>
             </div>
@@ -831,12 +831,12 @@ export default function UnifiedBookingModal({
                   onChange={(e) => setSelectedCar(e.target.value)}
                   style={{
                     width: '100%',
-                    backgroundColor: '#12141c',
+                    backgroundColor: 'var(--glass-field)',
                     border: '1px solid rgba(0, 240, 255, 0.3)',
                     borderRadius: '12px',
                     padding: '12px',
                     color: '#fff',
-                    fontSize: '14px',
+                    fontSize: '13px',
                     fontWeight: 700,
                     outline: 'none'
                   }}
@@ -887,12 +887,12 @@ export default function UnifiedBookingModal({
                   onChange={(e) => setSelectedCircuit(e.target.value)}
                   style={{
                     width: '100%',
-                    backgroundColor: '#12141c',
+                    backgroundColor: 'var(--glass-field)',
                     border: '1px solid rgba(245, 183, 0, 0.3)',
                     borderRadius: '12px',
                     padding: '12px',
                     color: '#fff',
-                    fontSize: '14px',
+                    fontSize: '13px',
                     fontWeight: 700,
                     outline: 'none'
                   }}
@@ -940,12 +940,12 @@ export default function UnifiedBookingModal({
                   onChange={(e) => handleAssistantChange(e.target.value)}
                   style={{
                     width: '100%',
-                    backgroundColor: '#12141c',
+                    backgroundColor: 'var(--glass-field)',
                     border: '1px solid rgba(255, 77, 77, 0.3)',
                     borderRadius: '12px',
                     padding: '12px',
                     color: '#fff',
-                    fontSize: '14px',
+                    fontSize: '13px',
                     fontWeight: 700,
                     outline: 'none'
                   }}
@@ -1036,7 +1036,7 @@ export default function UnifiedBookingModal({
               borderRadius: '16px',
               padding: '24px'
             }}>
-              <h4 style={{ color: '#fff', fontSize: '15px', fontWeight: 800, margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h4 style={{ color: '#fff', fontSize: '14px', fontWeight: 800, margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck color="#f5b700" size={18} />
                 CONFIRM DRIVER DETAILS & PROCEED
               </h4>
@@ -1055,11 +1055,11 @@ export default function UnifiedBookingModal({
                     style={{
                       width: '100%',
                       padding: '12px 14px',
-                      backgroundColor: '#12141c',
+                      backgroundColor: 'var(--glass-field)',
                       border: '1px solid rgba(255,255,255,0.15)',
                       borderRadius: '10px',
                       color: '#fff',
-                      fontSize: '14px',
+                      fontSize: '13px',
                       outline: 'none'
                     }}
                   />
@@ -1078,11 +1078,11 @@ export default function UnifiedBookingModal({
                     style={{
                       width: '100%',
                       padding: '12px 14px',
-                      backgroundColor: '#12141c',
+                      backgroundColor: 'var(--glass-field)',
                       border: '1px solid rgba(255,255,255,0.15)',
                       borderRadius: '10px',
                       color: '#fff',
-                      fontSize: '14px',
+                      fontSize: '13px',
                       outline: 'none'
                     }}
                   />
@@ -1107,7 +1107,7 @@ export default function UnifiedBookingModal({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '10px',
-                  fontSize: '15px',
+                  fontSize: '14px',
                   fontWeight: 800,
                   opacity: (isSlotBooked && currentAssistant.id !== 'solo') ? 0.4 : 1,
                   cursor: (isSlotBooked && currentAssistant.id !== 'solo') ? 'not-allowed' : 'pointer'

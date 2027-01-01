@@ -17,7 +17,7 @@ export default function SpecMatrix() {
       style={{
         paddingTop: 'var(--spacing-section)',
         paddingBottom: 'var(--spacing-section)',
-        backgroundColor: 'var(--colors-canvas)',
+        backgroundColor: 'transparent',
         position: 'relative'
       }}
     >
@@ -34,7 +34,7 @@ export default function SpecMatrix() {
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '32px', /* Proportional 32px */
+              fontSize: '27px', /* Proportional 32px */
               fontWeight: 800,
               color: 'var(--colors-primary)',
               textTransform: 'uppercase',
@@ -89,7 +89,7 @@ export default function SpecMatrix() {
                   <span
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '28px', /* Proportional 28px value */
+                      fontSize: '24px', /* Proportional 28px value */
                       fontWeight: 800,
                       color: spec.highlight,
                       display: 'block',

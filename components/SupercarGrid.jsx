@@ -272,7 +272,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
       style={{
         paddingTop: 'var(--spacing-section)',
         paddingBottom: 'var(--spacing-section)',
-        backgroundColor: 'var(--colors-canvas)',
+        backgroundColor: 'transparent',
         position: 'relative'
       }}
     >
@@ -288,7 +288,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '32px',
+                fontSize: '27px',
                 fontWeight: 800,
                 color: 'var(--colors-primary)',
                 textTransform: 'uppercase',
@@ -299,7 +299,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
             </h2>
           </div>
 
-          <p style={{ color: 'var(--colors-body)', maxWidth: '440px', fontSize: '14px', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--colors-body)', maxWidth: '440px', fontSize: '13px', lineHeight: 1.6 }}>
             Featuring the flagship <strong>Lamborghini Terzo Millennio</strong>, <strong>Sián FKP 37</strong>, <strong>Veneno</strong>, Revuelto, Ferrari Daytona SP3 & Koenigsegg Jesko. Click any card to inspect telemetry & reserve.
           </p>
         </div>
@@ -358,7 +358,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
               placeholder="Search Lamborghini, Terzo, Sian..."
               style={{
                 width: '100%',
-                backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                backgroundColor: 'var(--glass-field)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 borderRadius: '20px',
                 padding: '7px 14px 7px 34px',
@@ -373,10 +373,10 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
         {/* 3-Column Glassmorphism Supercar Grid */}
         {filteredCars.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '16px', border: '1px dashed rgba(255,255,255,0.1)' }}>
-            <p style={{ color: 'var(--colors-body)', fontSize: '15px' }}>No supercars found matching your query "{searchQuery}".</p>
+            <p style={{ color: 'var(--colors-body)', fontSize: '14px' }}>No supercars found matching your query "{searchQuery}".</p>
             <button
               onClick={() => { setActiveBrand('ALL'); setSearchQuery(''); }}
-              style={{ marginTop: '12px', color: '#00f0ff', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 700 }}
+              style={{ marginTop: '12px', color: '#00f0ff', background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}
             >
               Reset Filters
             </button>
@@ -476,7 +476,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                         fontSize: '12px',
                         fontWeight: 700,
                         color: '#ffffff',
-                        backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                        backgroundColor: 'var(--glass-chip)',
                         backdropFilter: 'blur(10px)',
                         border: '1px solid rgba(255, 255, 255, 0.2)',
                         padding: '4px 12px',
@@ -499,7 +499,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '22px',
+                        fontSize: '19px',
                         fontWeight: 800,
                         color: 'var(--colors-primary)',
                         textTransform: 'uppercase',
@@ -530,11 +530,11 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                         <div>
                           <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase' }}>0–100 KM/H</span>
-                          <p style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>{car.accel}</p>
+                          <p style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff' }}>{car.accel}</p>
                         </div>
                         <div>
                           <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase' }}>TEST DRIVE FEE</span>
-                          <p style={{ fontSize: '13px', fontWeight: 800, color: '#00f0ff' }}>{car.testDriveFee}</p>
+                          <p style={{ fontSize: '12px', fontWeight: 800, color: '#00f0ff' }}>{car.testDriveFee}</p>
                         </div>
                       </div>
 
@@ -564,7 +564,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
             left: 0,
             width: '100%',
             height: '100vh',
-            backgroundColor: 'rgba(6, 6, 8, 0.95)',
+            backgroundColor: 'var(--glass-overlay)',
             backdropFilter: 'blur(24px)',
             zIndex: 200,
             display: 'flex',
@@ -580,7 +580,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
             style={{
               width: '100%',
               maxWidth: '800px',
-              backgroundColor: 'rgba(16, 18, 26, 0.98)',
+              backgroundColor: 'var(--glass-panel)',
               padding: '0px',
               position: 'relative',
               maxHeight: '88vh',
@@ -596,7 +596,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                 position: 'absolute',
                 top: '20px',
                 right: '20px',
-                backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                backgroundColor: 'var(--glass-chip)',
                 backdropFilter: 'blur(10px)',
                 border: '1px solid rgba(255, 255, 255, 0.3)',
                 borderRadius: '50%',
@@ -649,7 +649,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                 <span className="glass-pill" style={{ marginBottom: '8px' }}>
                   <Zap size={13} color="#00f0ff" /> {selectedCar.brand} FLEET
                 </span>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '32px', fontWeight: 800, textTransform: 'uppercase', color: '#ffffff', lineHeight: 1, marginTop: '6px' }}>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '27px', fontWeight: 800, textTransform: 'uppercase', color: '#ffffff', lineHeight: 1, marginTop: '6px' }}>
                   {selectedCar.name}
                 </h2>
               </div>
@@ -674,16 +674,16 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                   >
                     <Check size={28} color="#00f0ff" />
                   </div>
-                  <h3 style={{ fontSize: '26px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <h3 style={{ fontSize: '22px', fontFamily: 'var(--font-display)', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
                     RESERVATION CONFIRMED
                   </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
+                  <p style={{ fontSize: '13px', color: 'var(--colors-body)', maxWidth: '400px', margin: '0 auto' }}>
                     Your {bookingMode === 'rent' ? 'Daily Rental' : 'Track Test Drive'} reservation for the **{selectedCar.name}** is registered. Our operations team will contact you shortly.
                   </p>
                 </div>
               ) : (
                 <div>
-                  <p style={{ fontSize: '14px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: 300, color: 'var(--colors-body)', lineHeight: 1.5, marginBottom: '20px' }}>
                     {selectedCar.description}
                   </p>
 
@@ -691,15 +691,15 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px', marginBottom: '24px' }}>
                     <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                       <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>HORSEPOWER</span>
-                      <p style={{ fontSize: '17px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCar.hp}</p>
+                      <p style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCar.hp}</p>
                     </div>
                     <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                       <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>0–100 KM/H</span>
-                      <p style={{ fontSize: '17px', fontWeight: 800, color: '#00f0ff', marginTop: '2px' }}>{selectedCar.accel}</p>
+                      <p style={{ fontSize: '15px', fontWeight: 800, color: '#00f0ff', marginTop: '2px' }}>{selectedCar.accel}</p>
                     </div>
                     <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                       <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>TOP SPEED</span>
-                      <p style={{ fontSize: '17px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCar.topSpeed}</p>
+                      <p style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{selectedCar.topSpeed}</p>
                     </div>
                     <div style={{ backgroundColor: 'rgba(255,255,255,0.04)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
                       <span style={{ fontSize: '10px', color: 'var(--colors-muted)' }}>DOWNFORCE</span>
@@ -721,7 +721,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                           backgroundColor: bookingMode === 'rent' ? 'rgba(0, 240, 255, 0.14)' : 'rgba(255,255,255,0.04)',
                           color: bookingMode === 'rent' ? '#00f0ff' : '#ffffff',
                           fontFamily: 'var(--font-display)',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
@@ -743,7 +743,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                           backgroundColor: bookingMode === 'testdrive' ? 'rgba(255, 42, 42, 0.14)' : 'rgba(255,255,255,0.04)',
                           color: bookingMode === 'testdrive' ? '#ff2a2a' : '#ffffff',
                           fontFamily: 'var(--font-display)',
-                          fontSize: '13px',
+                          fontSize: '12px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
@@ -770,7 +770,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                             padding: '10px 14px',
                             color: '#ffffff',
                             outline: 'none',
-                            fontSize: '14px'
+                            fontSize: '13px'
                           }}
                         />
                         <input
@@ -785,7 +785,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                             padding: '10px 14px',
                             color: '#ffffff',
                             outline: 'none',
-                            fontSize: '14px'
+                            fontSize: '13px'
                           }}
                         />
                       </div>
@@ -794,13 +794,13 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                         <select
                           name="location"
                           style={{
-                            backgroundColor: 'rgba(16, 18, 26, 1)',
+                            backgroundColor: 'var(--glass-field)',
                             border: '1px solid rgba(255,255,255,0.15)',
                             borderRadius: '8px',
                             padding: '10px 14px',
                             color: '#ffffff',
                             outline: 'none',
-                            fontSize: '14px'
+                            fontSize: '13px'
                           }}
                         >
                           <option value="tokyo">Hub: Tokyo Circuit</option>
@@ -819,7 +819,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                             padding: '10px 14px',
                             color: '#ffffff',
                             outline: 'none',
-                            fontSize: '14px'
+                            fontSize: '13px'
                           }}
                         />
                       </div>
@@ -827,7 +827,7 @@ export default function SupercarGrid({ onOpenUnifiedBooking }) {
                       <button
                         type="submit"
                         className="btn-glass-primary"
-                        style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '13px', marginTop: '6px' }}
+                        style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '12px', marginTop: '6px' }}
                       >
                         CONFIRM {bookingMode === 'rent' ? 'HYPERCAR RENTAL' : 'TRACK TEST DRIVE'}
                       </button>
